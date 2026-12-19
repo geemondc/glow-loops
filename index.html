@@ -102,22 +102,22 @@
   </div>
   <p class="lifecap">Four windows on one wall. Pick the view you wake up to.</p>
   <div class="grid">
-    <article class="card" data-src="https://geemondc.github.io/japan-scene/" data-name="Japan Garden" tabindex="0" role="button">
+    <article class="card" data-src="https://geemondc.github.io/japan-scene/" data-name="Japan Garden" data-pick="japan" tabindex="0" role="button">
       <video class="cardvid" src="film-japan.mp4" poster="face-japan.jpg" autoplay muted loop playsinline preload="auto" aria-label="Japan Garden — a vermilion pavilion across a rainy koi pond"></video>
       <div class="body"><span class="name">Japan Garden</span><span class="price">$1</span></div>
       <div class="hook">Rain, koi and lanterns — sit a while</div>
     </article>
-    <article class="card" data-src="https://geemondc.github.io/chefchaouen-scene/" data-name="Chefchaouen, the Blue City" tabindex="0" role="button">
+    <article class="card" data-src="https://geemondc.github.io/chefchaouen-scene/" data-name="Chefchaouen, the Blue City" data-pick="chefchaouen" tabindex="0" role="button">
       <video class="cardvid" src="film-chef.mp4" poster="face-chef.jpg" autoplay muted loop playsinline preload="auto" aria-label="Chefchaouen, the Blue City — blue lanes and gold lamps at dusk"></video>
       <div class="body"><span class="name">Chefchaouen, the Blue City</span><span class="price">$1</span></div>
       <div class="hook">A whole hillside of windows lighting up, one by one</div>
     </article>
-    <article class="card" data-src="https://livingphotoslighthouse.lovable.app" data-name="The Lighthouse Window" tabindex="0" role="button">
+    <article class="card" data-src="https://livingphotoslighthouse.lovable.app" data-name="The Lighthouse Window" data-pick="lighthouse" tabindex="0" role="button">
       <video class="cardvid" src="film-lightsmooth.mp4" poster="face-light.jpg" autoplay muted loop playsinline preload="auto" aria-label="The Lighthouse Window — a lighthouse beam over a golden sea"></video>
       <div class="body"><span class="name">The Lighthouse Window</span><span class="price">$1</span></div>
       <div class="hook">Daylight fades, the cottage glows, and the beam takes the night watch</div>
     </article>
-    <article class="card" data-src="https://futurereadyaurora.lovable.app" data-name="Aurora Mountain Lake" tabindex="0" role="button">
+    <article class="card" data-src="https://futurereadyaurora.lovable.app" data-name="Aurora Mountain Lake" data-pick="aurora" tabindex="0" role="button">
       <video class="cardvid" src="film-aurora.mp4" poster="face-aurora.jpg" autoplay muted loop playsinline preload="auto" aria-label="Aurora Mountain Lake — aurora ribbons over a mirror lake"></video>
       <div class="body"><span class="name">Aurora Mountain Lake</span><span class="price">$1</span></div>
       <div class="hook">Ribbons of color in the sky, answered by the lake below</div>
@@ -144,12 +144,12 @@
   </div>
   <p class="lifecap">A window where there wasn't one — game in hand, moon over the valley — and the biggest screen in the house, showing a bay that glows.</p>
   <div class="grid">
-    <article class="card" data-src="https://geemondc.github.io/bedroomwindow-scene/" data-name="The Bedroom Window" tabindex="0" role="button">
+    <article class="card" data-src="https://geemondc.github.io/bedroomwindow-scene/" data-name="The Bedroom Window" data-pick="bedroomwindow" tabindex="0" role="button">
       <video class="cardvid" src="film-bedroom.mp4" poster="face-bedroom.jpg" autoplay muted loop playsinline preload="auto" aria-label="The Bedroom Window — clouds crossing the moon, cottage lights twinkling below"></video>
       <div class="body"><span class="name">The Bedroom Window</span><span class="price">$1</span></div>
       <div class="hook">Game in your hands, moon over the valley — the night goes by while you play</div>
     </article>
-    <article class="card" data-src="https://geemondc.github.io/nightlagoon-scene/" data-name="Night Lagoon" tabindex="0" role="button">
+    <article class="card" data-src="https://geemondc.github.io/nightlagoon-scene/" data-name="Night Lagoon" data-pick="nightlagoon" tabindex="0" role="button">
       <video class="cardvid" src="film-lagoon.mp4" poster="face-lagoon.jpg" autoplay muted loop playsinline preload="auto" aria-label="Night Lagoon — a moonlit bay where the water glows"></video>
       <div class="body"><span class="name">Night Lagoon</span><span class="price">$1</span></div>
       <div class="hook">A moonlit bay where the water itself glows</div>
@@ -181,7 +181,7 @@
     <a class="row" href="https://geemondc.github.io/hold-warm/"><b>Hold to Warm</b><span>hold your thumb, frost melts &rarr;</span></a>
   </section>
 
-  <p class="close">Every Glow Loop can also be sent as a <a href="https://thelivingphotos.com/living-notes/#getapack">Living Card</a> — pick your scene at <a href="https://thelivingphotos.com">thelivingphotos.com</a>.</p>
+  <p class="close">Every Glow Loop can also be sent as a <a href="https://thelivingphotos.com/envelopes.html#sendcard">Living Card</a> — pick your scene at <a href="https://thelivingphotos.com">thelivingphotos.com</a>.</p>
 
   <footer>Living Photos · The Glow Loops</footer>
 </div>
@@ -217,6 +217,9 @@
       while (stage && !stage.classList.contains('stage')) stage = stage.nextElementSibling;
       if (!stage) return;
       stage.querySelector('.stagename').textContent = card.getAttribute('data-name');
+      var pick = card.getAttribute('data-pick');
+      var pill = stage.querySelector('.buypill');
+      if (pill && pick) pill.href = 'https://thelivingphotos.com/envelopes.html?pick=' + encodeURIComponent(pick) + '#sendcard';
       stage.querySelector('.stageframe').src = card.getAttribute('data-src');
       stage.classList.add('open');
       document.body.style.overflow = 'hidden';
